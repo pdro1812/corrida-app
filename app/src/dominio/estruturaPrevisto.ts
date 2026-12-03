@@ -54,7 +54,14 @@ export function parseEstruturaPrevisto(descricao: string | null | undefined): Se
     .split('+')
     .map((p) => p.trim())
     .filter(Boolean);
-  const partes = partesComPace.map((p) => p.replace(/\([^)]*\)/g, ' ').replace(/\d{1,2}:\d{2}/g, ' '));
+  const partes = partesComPace.map((p) =>
+    p
+      .replace(/\([^)]*\)/g, ' ')
+      .replace(/\d{1,2}:\d{2}/g, ' ')
+      // "12 km: 3 km aq", "TESTE 10 km: 3 km aq": o total antes dos dois-pontos não é o trecho.
+      .replace(/^[^:]*:/, '')
+      .trim(),
+  );
   if (partes.length < 2) return null;
 
   const segmentos: SegmentoPrevisto[] = [];

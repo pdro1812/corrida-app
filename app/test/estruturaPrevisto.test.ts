@@ -35,6 +35,18 @@ describe('estrutura do previsto', () => {
     expect(parseEstruturaPrevisto('2 km aquecimento + 6x400m c/ 200m trote + 2 km desaq')?.map((s) => s.tipo)).toEqual([
       'aq', 'tiro', 'trote', 'tiro', 'trote', 'tiro', 'trote', 'tiro', 'trote', 'tiro', 'trote', 'tiro', 'des',
     ]);
+    // Total do treino antes dos dois-pontos não vira aquecimento.
+    expect(parseEstruturaPrevisto('12 km: 3 km aq + 3x2 km (4:14 a 4:18) c/ 1 min trote + 3 km volta')?.[0]).toEqual({
+      tipo: 'aq',
+      metros: 3000,
+    });
+    expect(
+      parseEstruturaPrevisto('TESTE 10 km (20/12): 3 km aq + 10 km (km 1-3 a 4:04-4:06, km 4-7 a 4:00-4:03) + 3 km volta'),
+    ).toEqual([
+      { tipo: 'aq', metros: 3000 },
+      { tipo: 'continuo', metros: 10000, paceAlvoS: [244, 246] },
+      { tipo: 'des', metros: 3000 },
+    ]);
     // Sem estrutura (rodagem) ou sem medida: não divide.
     expect(parseEstruturaPrevisto('10 km leve')).toBeNull();
     expect(parseEstruturaPrevisto('Rodagem + educativos')).toBeNull();
